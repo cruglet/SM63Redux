@@ -523,6 +523,23 @@ Button {
 			padding: 5 5 5 5
 		}
 		
+		MiniIcon {
+			icon_color: alpha(WHITE, 0.7)
+			corner_radius: 5
+			padding: 4 4 4 4
+			
+			:hover, :focus {
+				icon_color: WHITE
+				bg_color: alpha(WHITE, 0.15)
+				transform_scale: 1
+			}
+			
+			:pressed, :hover_pressed {
+				bg_color: alpha(WHITE, 0.25)
+				transform_scale: 1
+			}
+		}
+		
 		ToolButton {
 			padding: 5 5 5 5
 		}
@@ -801,6 +818,20 @@ PanelContainer {
 		bg_color: alpha(BLACK, 0.25)
 		corner_radius: 8
 		padding: 10 10 10 10
+	}
+	
+	Expand {
+		bg_color: alpha(WHITE, 0.06)
+		corner_radius: 6
+		padding: 8 8 6 6
+	}
+	
+	CardSelected {
+		bg_color: alpha($global_accent, 0.35)
+		border: 1
+		border_color: $global_accent
+		corner_radius: 6
+		padding: 8 8 6 6
 	}
 	
 	Inset {

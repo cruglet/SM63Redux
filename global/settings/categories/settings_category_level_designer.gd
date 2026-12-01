@@ -3,6 +3,8 @@ class_name SettingsCategoryLevelDesigner
 extends SettingsCategory
 
 signal music_changed
+signal layout_changed
+signal layer_view_changed
 
 const SHUFFLE: String = "Shuffle"
 const OFF: String = "Off"
@@ -11,6 +13,9 @@ const OFF: String = "Off"
 @export var editor_music: SettingsTypeList
 @export var loop_music: SettingsTypeBoolean
 @export var player_ghost_length: SettingsTypeFloat
+@export var layout: SettingsTypeList
+@export var ui_size: SettingsTypeList
+@export var layer_view: SettingsTypeList
 
 
 func _ready() -> void:
@@ -27,6 +32,10 @@ func _apply_setting(setting: SettingsType) -> void:
 	match setting:
 		editor_music, loop_music:
 			music_changed.emit()
+		layout, ui_size:
+			layout_changed.emit()
+		layer_view:
+			layer_view_changed.emit()
 		_:
 			super(setting)
 

@@ -151,17 +151,21 @@ metadata/tooltip = "Redo (Ctrl+Shift+Z)"
 metadata/tooltip_mode = 3
 metadata/gdss_classes = PackedStringArray("IconButton")
 
+[node name="PasteButton" type="Button" parent="TopBarL/Row/FileGroup" unique_id=1947804291]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+focus_mode = 0
+icon = ExtResource("10_r")
+expand_icon = true
+metadata/tooltip = "Paste (Ctrl+V)"
+metadata/tooltip_mode = 3
+metadata/gdss_classes = PackedStringArray("IconButton")
+
 [node name="TopBarR" type="PanelContainer" parent="." unique_id=314761335]
 texture_filter = 4
 layout_mode = 0
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -276.0
-offset_top = 10.0
-offset_right = -16.0
-offset_bottom = 46.0
-grow_horizontal = 0
-size_flags_horizontal = 8
+offset_right = 260.0
+offset_bottom = 36.0
 mouse_filter = 1
 metadata/gdss_classes = PackedStringArray("Bar")
 
@@ -186,16 +190,6 @@ focus_mode = 0
 icon = ExtResource("9_r")
 expand_icon = true
 metadata/tooltip = "Copy (Ctrl+C)"
-metadata/tooltip_mode = 3
-metadata/gdss_classes = PackedStringArray("IconButton")
-
-[node name="PasteButton" type="Button" parent="TopBarR/EditGroup" unique_id=1947804291]
-custom_minimum_size = Vector2(28, 28)
-layout_mode = 2
-focus_mode = 0
-icon = ExtResource("10_r")
-expand_icon = true
-metadata/tooltip = "Paste (Ctrl+V)"
 metadata/tooltip_mode = 3
 metadata/gdss_classes = PackedStringArray("IconButton")
 
@@ -242,6 +236,16 @@ metadata/tooltip = "Send to Back"
 metadata/tooltip_mode = 3
 metadata/gdss_classes = PackedStringArray("IconButton")
 
+[node name="MoveLayerButton" type="Button" parent="TopBarR/EditGroup" unique_id=1520331706]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+focus_mode = 0
+icon = ExtResource("35_r")
+expand_icon = true
+metadata/tooltip = "Move to Layer (Shift+Page Up/Down)"
+metadata/tooltip_mode = 3
+metadata/gdss_classes = PackedStringArray("IconButton")
+
 [node name="Sep2" type="VSeparator" parent="TopBarR/EditGroup" unique_id=1493249349]
 layout_mode = 2
 
@@ -260,10 +264,10 @@ texture_filter = 4
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -19.0
-offset_top = 52.0
-offset_right = -19.0
-offset_bottom = 80.0
+offset_left = -16.0
+offset_top = 10.0
+offset_right = -16.0
+offset_bottom = 38.0
 grow_horizontal = 0
 alignment = 2
 
@@ -392,6 +396,37 @@ expand_icon = true
 metadata/tooltip = "Show Player Ghost"
 metadata/tooltip_mode = 3
 metadata/gdss_classes = PackedStringArray("ViewportToggle")
+
+[node name="SongPanel" type="PanelContainer" parent="."]
+visible = false
+texture_filter = 4
+layout_mode = 0
+mouse_filter = 2
+metadata/gdss_classes = PackedStringArray("Bar")
+
+[node name="Row" type="HBoxContainer" parent="SongPanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="SongPanel/Row"]
+texture_filter = 4
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("41_r")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Clip" type="Control" parent="SongPanel/Row"]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="SongLabel" type="Label" parent="SongPanel/Row/Clip"]
+layout_mode = 0
+theme_override_fonts/font = ExtResource("22_jqau8")
 
 [node name="BottomBar" type="PanelContainer" parent="." unique_id=1720514383]
 layout_mode = 0
@@ -646,15 +681,12 @@ layout_mode = 2
 texture_filter = 4
 layout_mode = 0
 anchor_left = 1.0
-anchor_top = 0.5
 anchor_right = 1.0
-anchor_bottom = 0.5
 offset_left = -52.0
-offset_top = -81.5
+offset_top = 48.0
 offset_right = -16.0
-offset_bottom = 109.5
+offset_bottom = 48.0
 grow_horizontal = 0
-grow_vertical = 2
 mouse_filter = 1
 metadata/gdss_classes = PackedStringArray("Bar")
 
@@ -735,6 +767,44 @@ expand_icon = true
 metadata/tooltip = "Music (coming soon)"
 metadata/tooltip_mode = 1
 metadata/gdss_classes = PackedStringArray("IconButton")
+
+[node name="HistoryBar" type="PanelContainer" parent="." unique_id=1520331703]
+visible = false
+texture_filter = 4
+layout_mode = 0
+mouse_filter = 1
+metadata/gdss_classes = PackedStringArray("Bar")
+
+[node name="History" type="BoxContainer" parent="HistoryBar" unique_id=1520331704]
+layout_mode = 2
+
+[node name="Dock" type="HBoxContainer" parent="." unique_id=1520331705]
+visible = false
+layout_mode = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="SheetArea" type="Control" parent="." unique_id=1520331701]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -396.0
+offset_top = 48.0
+offset_right = -60.0
+offset_bottom = -64.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="SheetAreaBottom" type="Control" parent="." unique_id=1520331702]
+layout_mode = 1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_right = -12.0
+offset_bottom = -58.0
+mouse_filter = 2
 
 [node name="TestButton" type="Button" parent="." unique_id=985695470]
 custom_minimum_size = Vector2(28, 28)
@@ -851,33 +921,42 @@ metadata/tooltip = "Cut Shape"
 metadata/tooltip_mode = 4
 metadata/gdss_classes = PackedStringArray("ToolButton")
 
-[node name="SongPanel" type="PanelContainer" parent="."]
+[node name="LayerPicker" type="PanelContainer" parent="." unique_id=1520331707]
 visible = false
 texture_filter = 4
 layout_mode = 0
-mouse_filter = 2
+mouse_filter = 0
 metadata/gdss_classes = PackedStringArray("Bar")
 
-[node name="Row" type="HBoxContainer" parent="SongPanel"]
+[node name="Rows" type="VBoxContainer" parent="LayerPicker" unique_id=1520331708]
 layout_mode = 2
-mouse_filter = 2
+theme_override_constants/separation = 2
 
-[node name="Icon" type="TextureRect" parent="SongPanel/Row"]
+[node name="LayerRail" type="PanelContainer" parent="." unique_id=1520332001]
+visible = false
 texture_filter = 4
-custom_minimum_size = Vector2(16, 16)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("41_r")
-expand_mode = 1
-stretch_mode = 5
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_right = -64.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 0
+metadata/gdss_classes = PackedStringArray("Bar")
 
-[node name="Clip" type="Control" parent="SongPanel/Row"]
-clip_contents = true
+[node name="Chips" type="VBoxContainer" parent="LayerRail" unique_id=1520332002]
 layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
+theme_override_constants/separation = 2
 
-[node name="SongLabel" type="Label" parent="SongPanel/Row/Clip"]
+[node name="LayerPopover" type="PanelContainer" parent="." unique_id=1520332003]
+visible = false
 layout_mode = 0
-theme_override_fonts/font = ExtResource("22_jqau8")
+mouse_filter = 0
+metadata/gdss_classes = PackedStringArray("Window")
+
+[node name="Body" type="VBoxContainer" parent="LayerPopover" unique_id=1520332004]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2

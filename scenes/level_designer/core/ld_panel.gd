@@ -10,8 +10,14 @@ extends LDComponent
 @export var screen_margin: Vector2 = Vector2(300, 100)
 @export var shrink_vertically: bool = false
 @export var max_size: Vector2 = Vector2.INF
+@export var presentation: LDWindow.Presentation = LDWindow.Presentation.SHEET
+@export var columns: BoxContainer
+@export var stacked_list: Control
+@export var stacked_list_height: float = 84.0
 
 var _base_size: Vector2
+var _column_widths: Dictionary[Control, float] = {}
+var _list_height: float = 0.0
 
 
 func _enter_tree() -> void:
@@ -33,6 +39,14 @@ func _unhandled_input(event: InputEvent) -> void:
 func _setup() -> void:
 	view.visible = false
 	_base_size = view.custom_minimum_size
+	if stacked_list:
+		_list_height = stacked_list.custom_minimum_size.y
+	
+	if columns:
+		for child: Node in columns.get_children():
+			if child is Control:
+				_column_widths.set(child, (child as Control).custom_minimum_size.x)
+	
 	LD.bind_button(toggle_button, toggle)
 	editor.interface_handler.panel_changed.connect(
 			func(panel: LDPanel) -> void:
@@ -58,6 +72,11 @@ func is_open() -> bool:
 
 
 func fit_view() -> void:
+	if presentation == LDWindow.Presentation.SHEET and handler:
+		_fit_sheet(editor.interface_handler.window.get_sheet_content_size())
+		return
+	
+	_stack_columns(false)
 	var fitted: Vector2 = \
 			(view.get_viewport_rect().size - screen_margin).min(max_size).max(_base_size)
 	if shrink_vertically:
@@ -69,6 +88,23 @@ func refit() -> void:
 	await get_tree().process_frame
 	if is_open():
 		editor.interface_handler.window.fit()
+
+
+func _fit_sheet(available: Vector2) -> void:
+	_stack_columns(available.x < _base_size.x)
+	view.custom_minimum_size = Vector2(0.0, available.y)
+
+
+func _stack_columns(stacked: bool) -> void:
+	if columns == null:
+		return
+	
+	columns.vertical = stacked
+	if stacked_list:
+		stacked_list.custom_minimum_size.y = stacked_list_height if stacked else _list_height
+	
+	for child: Control in _column_widths:
+		child.custom_minimum_size.x = 0.0 if stacked else _column_widths.get(child)
 
 
 func get_title() -> String:

@@ -17,6 +17,8 @@ const SCENES: Dictionary[StringName, String] = {
 	&"Texture2D": "res://game/widgets/widget_texture/widget_texture.tscn",
 	&"flags": "res://game/widgets/widget_flags/widget_flags.tscn",
 	&"Color": "res://game/widgets/widget_color/widget_color.tscn",
+	&"segmented": "res://game/widgets/widget_segmented/widget_segmented.tscn",
+	&"swatches": "res://game/widgets/widget_swatches/widget_swatches.tscn",
 }
 
 static var _registered: Dictionary[StringName, PackedScene] = {}
